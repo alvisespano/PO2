@@ -82,12 +82,12 @@ public class LinkedList<T> implements List<T> {
     }
 
     @Override
-    public boolean contains(T t) {
+    public boolean contains(T e) {
         Node n = head;
-        while (n != null && !n.next.data.equals(e)) {
+        while (n != null && !n.data.equals(e)) {
             n = n.next;
         }
-        return false;
+        return n != null;   // TODO da testare pure questa
     }
 
     @Override
@@ -98,6 +98,35 @@ public class LinkedList<T> implements List<T> {
 
     @Override
     public Iterator<T> iterator() {
-        return null;
+/*        return new Iterator<T>() {  // anonymous class
+            private int i = 0;
+
+            @Override
+            public boolean hasNext() {
+                return i < size();
+            }
+
+            @Override
+            public T next() {
+                return get(i++);
+            }
+        };*/
+
+        return new Iterator<T>() {  // anonymous class
+            private Node n = head;
+
+            @Override
+            public boolean hasNext() {
+                return n != null;
+            }
+
+            @Override
+            public T next() {
+                T r = n.data;
+                n = n.next;
+                return r;
+            }
+        };
+
     }
 }
