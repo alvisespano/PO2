@@ -4,8 +4,8 @@ public class LinkedList<T> implements List<T> {
     private Node head;
     private int sz;
 
-    private class Node {
-        final T data;
+    protected class Node {
+        T data;
         Node next;
 
         Node(T data, Node next) {
@@ -43,24 +43,50 @@ public class LinkedList<T> implements List<T> {
         return sz;
     }
 
+    protected Node getNode(int index) {
+        if (index < 0 || index >= sz) {
+            throw new IndexOutOfBoundsException();
+        }
+        Node n = head;
+        while (index-- > 0) {
+            n = n.next;
+        }
+        return n;
+    }
+
 
     @Override
     public T get(int index) {
-        return null;
+        return getNode(index).data;
     }
 
     @Override
-    public void set(int index, T t) {
-
+    public void set(int index, T e) {
+        getNode(index).data = e;
     }
 
     @Override
-    public void remove(T t) {
-
+    public void remove(T e) {
+        Node n = head;
+        while (n.next != null && !n.next.data.equals(e)) {
+            n = n.next;
+        }
+        if (n.next != null) {
+            if (n == head) {
+                head = head.next;
+            }
+            else
+                n.next = n.next.next;
+            --sz;
+        }   // TODO da testare se funziona questa bolgia
     }
 
     @Override
     public boolean contains(T t) {
+        Node n = head;
+        while (n != null && !n.next.data.equals(e)) {
+            n = n.next;
+        }
         return false;
     }
 
