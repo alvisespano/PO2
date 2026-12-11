@@ -1,11 +1,11 @@
 package tinyjdk;
 
 public class ListSet<T> implements Set<T> {
-    private List<T> l = new ArrayList<>();
+    protected List<T> l = new ArrayList<>();
 
     @Override
     public void add(T e) {
-        if (!l.contains(e))
+        if (!contains(e))
             l.add(e);
     }
 
